@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>École Sans Dépendance Digitale - ESDD | L'intelligence avant l'écran</title>
+  <meta name="description" content="Site officiel de l'École Sans Dépendance Digitale (ESDD). Sensibilisation contre l'addiction aux écrans et promotion de l'intelligence cognitive chez l'enfant.">
+  
+  <!-- FontAwesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Watermark Logo Overlay (Filigrane visible sur toutes les pages) -->
+  <div class="watermark-overlay" id="watermark"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Top Banner Header (Visible permanente sur toutes les pages) -->
+    <header class="top-header">
+      <div class="header-top-bar">
+        <div class="info-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>+225 07 00 11 22 33</span>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:contact@esdd-afrique.org">contact@esdd-afrique.org</a>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Grand-Bassam, Côte d'Ivoire</span>
+        </div>
+      </div>
+
+      <div class="banner-main">
+        <!-- Logo & Banner Title / Slogan -->
+        <a href="#accueil" class="brand-block" data-target="accueil">
+          <img src="logo.jpg" alt="Logo ESDD" class="brand-logo">
+          <div class="brand-text-container">
+            <h1 class="brand-title">École Sans Dépendance Digitale <span class="acronym">"ESDD"</span></h1>
+            <p class="brand-slogan">L'intelligence avant l'écran</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="main-nav">
+          <a href="#accueil" class="nav-link active" data-target="accueil">
+            <i class="fa-solid fa-house"></i> Accueil
+          </a>
+          <a href="#activites" class="nav-link" data-target="activites">
+            <i class="fa-solid fa-calendar-check"></i> Activités
+          </a>
+          <a href="#mediatheque" class="nav-link" data-target="mediatheque">
+            <i class="fa-solid fa-photo-film"></i> Médiathèque
+          </a>
+          <a href="#apropos" class="nav-link" data-target="apropos">
+            <i class="fa-solid fa-users"></i> À propos de nous
+          </a>
+          <!--<a href="#don-section" class="btn-nav-donate">
+            <i class="fa-solid fa-heart"></i> Faire un Don
+          </a>-->
+          <a href="javascript:void(0)" onclick="goToDonation()" class="btn-nav-donate">
+            <i class="fa-solid fa-heart"></i> Faire un Don
+          </a>
+        </nav>
+
+        <!-- Responsive Hamburger Button -->
+        <button class="burger-btn" id="burger-btn" aria-label="Ouvrir le menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-nav-drawer" id="mobile-drawer">
+        <a href="#accueil" class="mobile-nav-link active" data-target="accueil">
+          <i class="fa-solid fa-house"></i> Accueil
+        </a>
+        <a href="#activites" class="mobile-nav-link" data-target="activites">
+          <i class="fa-solid fa-calendar-check"></i> Activités
+        </a>
+        <a href="#mediatheque" class="mobile-nav-link" data-target="mediatheque">
+          <i class="fa-solid fa-photo-film"></i> Médiathèque
+        </a>
+        <a href="#apropos" class="mobile-nav-link" data-target="apropos">
+          <i class="fa-solid fa-users"></i> À propos de nous
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content Dynamic Container -->
+    <div class="president-image-overlay"></div>
+    <main class="main-content">
+
+      <!-- =================================================================== -->
+      <!-- PAGE 1: ACCUEIL                                                     -->
+      <!-- =================================================================== -->
+      <section class="page-section active" id="accueil">
+
+        <!-- Mot du Président et Fondateur -->
+        <div class="hero-president-card">
+          <div class="president-image-wrapper">
+            <img src="president2.jpg" class="president-image">
+            <div class="president-badge-float">
+              <div class="president-name">KARIM DJIMA</div>
+              <div class="president-title">Président & Fondateur</div>
+            </div>
+          </div>
+          <div class="president-content">
+            <div class="president-quote-mark">“</div>
+            <h2 class="president-heading">Mot du Président et Fondateur</h2>
+            <p class="president-quote">
+              "L'essor des technologies numériques offre des opportunités formidables, mais l'hyper-exposition précoce des jeunes aux écrans hypothèque leur attention, leur curiosité naturelle et leur mémoire de travail. Notre mission au sein de l'<strong>ESDD</strong> est claire : placer <em>l'intelligence avant l'écran</em>, réhabiliter la lecture stimulante, l'esprit critique et l'interaction humaine authentique dans le parcours éducatif."
+            </p>
+            <div class="president-signoff">
+              <div>
+                <span class="signature-text">Karim Djima</span><br>
+                <small style="color: #64748B;">Inspecteur Principal</small>
+              </div>
+              <img src="logo.jpg" alt="ESDD Seal" style="width: 42px; height: 42px; border-radius: 50%; opacity: 0.8;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Conseil et Astuce du Jour -->
+        <div class="tip-of-day-section">
+          <div class="tip-content-box">
+            <div class="tip-icon-badge">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="tip-details">
+              <div class="tip-category" id="tip-category">Famille & Santé</div>
+              <h3 class="tip-title" id="tip-title">La Règle des "3-6-9-12"</h3>
+              <p class="tip-text" id="tip-text">"Pas d'écran avant 3 ans, pas de console personnelle avant 6 ans..."</p>
+              <div class="tip-actions">
+                <button class="btn-tip-next" id="btn-next-tip">
+                  <i class="fa-solid fa-arrows-rotate"></i> Conseil suivant
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Articles et Informations -->
+        <div class="section-header-block">
+          <span class="section-badge"><i class="fa-solid fa-newspaper"></i> Actualités & Publications</span>
+          <h2 class="section-title">Quelques Articles et Informations</h2>
+          <p class="section-subtitle">Découvrez nos analyses, guides d'accompagnement parental et recherches scientifiques récentes.</p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-card-header">
+              <img src="workshop.jpg" alt="Atelier école sans écran" class="news-card-img">
+              <span class="news-card-tag">Pédagogie</span>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-date"><i class="fa-regular fa-calendar"></i> 12 Août 2026</div>
+              <h3 class="news-card-title">Impact des Écrans sur la Capacité d'Attention des Élèves</h3>
+              <p class="news-card-excerpt">Une étude menée dans 15 établissements pilotes montre une amélioration de 35% de la rétention d'information après 3 semaines de pause numérique.</p>
+              <div class="news-card-footer">
+                <!--<a href="document.pdf" class="btn-read-more" onclick="alert('Article disponible dans le bulletin trimestriel ESDD !'); return false;">Lire l'article <i class="fa-solid fa-arrow-right"></i></a>-->
+                <a href="document.pdf" target="_blank" class="btn-read-more">
+                  Lire l'article <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-card-header">
+              <img src="workshop.jpg" alt="Guide d'accompagnement parental" class="news-card-img">
+              <span class="news-card-tag">Parentalité</span>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-date"><i class="fa-regular fa-calendar"></i> 02 Août 2026</div>
+              <h3 class="news-card-title">Guide Parental 2026 : Aménager des Zones Saines</h3>
+              <p class="news-card-excerpt">Comment établir un climat familial apaisé sans conflits liés aux smartphones lors des devoirs du soir et des repas.</p>
+              <div class="news-card-footer">
+                <!--<a href="activites" class="btn-read-more" onclick="alert('Téléchargement du Guide Parental ESDD 2026...'); return false;">Télécharger le guide <i class="fa-solid fa-arrow-right"></i></a>-->
+                <a href="document.pdf" target="_blank" class="btn-read-more">
+                  Télécharger le guide <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-card-header">
+              <img src="gala.jpg" alt="Conférence annuelle ESDD" class="news-card-img">
+              <span class="news-card-tag">Recherche</span>
+            </div>
+            <div class="news-card-body">
+              <div class="news-card-date"><i class="fa-regular fa-calendar"></i> 25 Juillet 2026</div>
+              <h3 class="news-card-title">Neuroplasticité & Lecture Papier vs Écran Tactile</h3>
+              <p class="news-card-excerpt">Les neurosciences confirment que la mémoire visuo-spatiale se développe nettement mieux lors de la manipulation d'ouvrages physiques.</p>
+              <div class="news-card-footer">
+                <!--<a href="activites" class="btn-read-more" onclick="alert('Découvrez le rapport complet de l\'équipe scientifique ESDD.'); return false;">En savoir plus <i class="fa-solid fa-arrow-right"></i></a>-->
+                <a href="neuroplasticite.mp4" target="_blank" class="btn-read-more">
+                  En savoir plus <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Section Don (Carte de Crédit) -->
+        <div class="donation-container donation-block-wrapper" id="don-section">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <span class="section-badge"><i class="fa-solid fa-hand-holding-dollar"></i> Soutenez Nos Actions</span>
+            <h2 class="section-title" style="font-size: 1.8rem; margin-top: 8px;">Faire un Don par Carte ou Mobile Money</h2>
+            <p class="section-subtitle">Choisissez votre moyen de paiement préféré : Carte de crédit ou Mobile Money (MTN, Orange, Moov, Wave).</p>
+          </div>
+
+          <div class="donation-tabs-header">
+            <button class="donation-method-btn active" data-method="card">
+              <i class="fa-solid fa-credit-card"></i> Carte Bancaire
+            </button>
+            <button class="donation-method-btn" data-method="momo">
+              <i class="fa-solid fa-mobile-screen-button"></i> Mobile Money (Wave, MTN, Orange, Moov)
+            </button>
+          </div>
+
+          <div class="amount-presets">
+            <div class="amount-pill active" data-amount="100000">100 000 FCFA</div>
+            <div class="amount-pill" data-amount="25000">250 000 FCFA</div>
+            <div class="amount-pill" data-amount="50000">500 000 FCFA</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Montant du Don (FCFA)</label>
+            <input type="number" placeholder="Ex: 20000" class="form-control custom-amount-input">
+          </div>
+
+          <form id="about-donation-form">
+            <!-- Card Fields -->
+            <div class="card-fields-group">
+              <div class="form-group">
+                <label class="form-label">Nom sur la Carte</label>
+                <input type="text" placeholder="Ex: Sarah Traoré" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Numéro de Carte Visa / Mastercard</label>
+                <input type="text" placeholder="4532 •••• •••• 1234" class="form-control" required maxlength="19">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Expiration (MM/AA)</label>
+                  <input type="text" placeholder="11/28" class="form-control" required maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Code CVV</label>
+                  <input type="password" placeholder="456" class="form-control" required maxlength="4">
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Money Fields -->
+            <div class="momo-fields-group" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Opérateur Mobile Money</label>
+                <select class="form-control">
+                  <option value="wave">Wave Cote d'Ivoire 🌊</option>
+                  <option value="orange">Orange Money 🍊</option>
+                  <option value="mtn">MTN MoMo 💛</option>
+                  <option value="moov">Moov Money 💙</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Numéro de Téléphone Mobile Money</label>
+                <input type="tel" placeholder="+225 07 89 00 11 22" class="form-control">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-donate">
+              <i class="fa-solid fa-heart"></i> Confirmer mon Don
+            </button>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PAGE 2: ACTIVITÉS (Mise à jour dynamique avec Jalons par activité)  -->
+      <!-- =================================================================== -->
+      <section class="page-section" id="activites">
+
+        <div class="section-header-block">
+          <span class="section-badge"><i class="fa-solid fa-list-check"></i> Programme & Impact</span>
+          <h2 class="section-title">Calendrier, Jalons & Comptes Rendus des Activités</h2>
+          <p class="section-subtitle">Découvrez chaque activité avec ses jalons de progression. Vous pouvez également en ajouter de nouvelles.</p>
+        </div>
+
+        <!-- Filter Bar & Add Activity Button -->
+        <div class="activities-filter-bar">
+          <div class="filter-tags">
+            <button class="filter-btn active" data-filter="all">Toutes les activités</button>
+            <button class="filter-btn" data-filter="atelier">Ateliers Scolaires</button>
+            <button class="filter-btn" data-filter="conference">Conférences</button>
+            <button class="filter-btn" data-filter="gala">Galas & Événements</button>
+          </div>
+
+          <button onclick="openAddActivityModal()" class="btn-tip-next" style="background: var(--gradient-accent); border: none; padding: 10px 20px;">
+            <i class="fa-solid fa-plus-circle"></i> + Ajouter une Activité
+          </button>
+        </div>
+
+        <!-- Dynamic Container for Activities with Milestones -->
+        <div id="activities-dynamic-container">
+          <!-- Dynamically populated via app.js -->
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PAGE 3: MÉDIATHÈQUE                                                 -->
+      <!-- =================================================================== -->
+      <section class="page-section" id="mediatheque">
+
+        <div class="section-header-block">
+          <span class="section-badge"><i class="fa-solid fa-photo-film"></i> Galerie Photos & Vidéos</span>
+          <h2 class="section-title">Médiathèque des Activités</h2>
+          <p class="section-subtitle">Revivez en images les galas, ateliers et moments forts de l'association. Laissez votre réaction ou votre commentaire !</p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Dynamically populated via app.js -->
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- PAGE 4: À PROPOS DE NOUS                                            -->
+      <!-- =================================================================== -->
+      <section class="page-section" id="apropos">
+
+        <div class="section-header-block">
+          <span class="section-badge"><i class="fa-solid fa-circle-info"></i> Institution & Transparence</span>
+          <h2 class="section-title">À Propos de Nous</h2>
+          <p class="section-subtitle">Découvrez l'équipe dirigeante de l'ESDD, nos documents légaux d'agrément et nos moyens de contact.</p>
+        </div>
+
+        <!-- Contact & Location Box -->
+        <div class="about-grid">
+          <div class="contact-info-card">
+            <div>
+              <h3 class="contact-title"><i class="fa-solid fa-address-book"></i> Nos Coordonnées Officielles</h3>
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <strong>Téléphone / WhatsApp</strong>
+                  <div>+225 07 00 11 22 33</div>
+                  <div>+225 01 23 45 67 89</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <strong>Adresse Courriel</strong>
+                  <div>contact@esdd-afrique.org</div>
+                  <div>presidence@esdd-afrique.org</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <strong>Siège Social</strong>
+                  <div>Grand-Bassam, Côte d'Ivoire</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.15); padding: 16px; border-radius: 12px; font-size: 0.88rem;">
+              <i class="fa-solid fa-clock"></i> Permanence téléphonique du Lundi au Vendredi de 08h00 à 17h00 GMT.
+            </div>
+          </div>
+
+          <!-- Mission Card -->
+          <div style="background: #FFFFFF; border-radius: 24px; padding: 40px; border: 1px solid #E2E8F0; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="news-card-tag" style="background: var(--gradient-accent); position: static; display: inline-block; margin-bottom: 14px;">Notre Mission</span>
+              <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; color: #1E3A8A; margin-bottom: 14px;">Protéger la Santé Mentale de la Jeunesse</h3>
+              <p style="font-size: 1rem; color: #334155; line-height: 1.6; margin-bottom: 16px;">
+                L'École Sans Dépendance Digitale est une organisation à but non lucratif reconnue qui sensibilise les familles, forme les corps enseignants et plaide pour une utilisation raisonnée des outils numériques.
+              </p>
+              <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px; color: #059669; font-weight: 600;">
+                  <i class="fa-solid fa-circle-check"></i> Promotion de la lecture vivante sur support physique
+                </li>
+                <li style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px; color: #059669; font-weight: 600;">
+                  <i class="fa-solid fa-circle-check"></i> Prévention de l'addiction aux algorithmes
+                </li>
+                <li style="display: flex; align-items: center; gap: 10px; color: #059669; font-weight: 600;">
+                  <i class="fa-solid fa-circle-check"></i> Ateliers de pensée critique et jeux de réflexion
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Membres de l'Association -->
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #1E3A8A; text-align: center; margin-bottom: 32px;">
+          <i class="fa-solid fa-users-gear"></i> Membres du Bureau & Équipe Dirigeante
+        </h3>
+
+        <div class="team-members-grid">
+          <div class="member-card">
+            <div class="member-photo"><img src="president.jpg"></div>
+            <h4 class="member-name">Karim Djima</h4>
+            <div class="member-role">Président & Fondateur</div>
+            <p class="member-bio">Inspecteur principal</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar-placeholder" style="background: var(--gradient-primary);"><img src="president2.jpg"></div>
+            <h4 class="member-name">Karim jean-paul</h4>
+            <div class="member-role">Vice-Président</div>
+            <p class="member-bio">Experte en ingénierie pédagogique et ancienne directrice d'établissement secondaire.</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar-placeholder"><img src="president.jpg"></div>
+            <h4 class="member-name">M. Yves N'Guessan</h4>
+            <div class="member-role">Secrétaire Général</div>
+            <p class="member-bio">Juriste spécialiste du droit des associations et des politiques publiques de santé.</p>
+          </div>
+
+          <div class="member-card">
+            <div class="member-avatar-placeholder" style="background: var(--gradient-primary);">MK</div>
+            <h4 class="member-name">M. Marc Kouassi</h4>
+            <div class="member-role">Trésorier Général</div>
+            <p class="member-bio">Expert-comptable garant de la transparence et de la rigueur financière des dons.</p>
+          </div>
+        </div>
+
+        <!-- Documents Officiels -->
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #1E3A8A; text-align: center; margin-bottom: 32px;">
+          <i class="fa-solid fa-file-pdf"></i> Documents Officiels de l'Association
+        </h3>
+
+        <div class="docs-grid">
+          <div class="doc-card">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h4 class="doc-title">Agrément Ministériel Officiel</h4>
+              <div class="doc-meta">N° 2024-512/MIS/DGAT</div>
+            </div>
+            <!--<button onclick="viewOfficialDoc('Agrément Ministériel Officiel', 'N° 2024-512/MIS/DGAT')" class="filter-btn" style="padding: 6px 12px; font-size: 0.8rem;">
+              <i class="fa-solid fa-eye"></i> Voir
+            </button>-->
+            <button class="btn-doc-view" onclick="viewOfficialDoc('Agrément Ministériel Officiel', 'N° 2024-512/MIS/DGAT', 'Agrément Ministériel Officiel.pdf')">
+              <i class="fa-solid fa-eye"></i> Voir
+            </button>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h4 class="doc-title">Décret d'Utilité Publique</h4>
+              <div class="doc-meta">Décret N° 2025-890</div>
+            </div>
+            <!--<button onclick="viewOfficialDoc('Décret d\'Utilité Publique', 'Décret N° 2025-890')" class="filter-btn" style="padding: 6px 12px; font-size: 0.8rem;">
+              <i class="fa-solid fa-eye"></i> Voir
+            </button>-->
+            <button class="btn-doc-view" onclick="viewOfficialDoc('Décret d\'Utilité Publique', 'Décret N° 2025-890', 'Décret d\'Utilité Publique.pdf')">
+              <i class="fa-solid fa-eye"></i> Voir
+            </button>
+          </div>
+
+          <div class="doc-card">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h4 class="doc-title">Statuts & Règlement Intérieur</h4>
+              <div class="doc-meta">Déposés au Journal Officiel</div>
+            </div>
+            <!--<button onclick="viewOfficialDoc('Statuts & Règlement Intérieur ESDD', 'JO-2024-STATUTS')" class="filter-btn" style="padding: 6px 12px; font-size: 0.8rem;">
+              <i class="fa-solid fa-eye"></i> Voir
+            </button>-->
+            <button class="btn-doc-view" onclick="viewOfficialDoc('Statuts & Règlement Intérieur', 'Déposés au Journal Officiel', 'Statuts & Règlement Intérieur ESDD.pdf')">
+              <i class="fa-solid fa-eye"></i> Voir
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Don Complexe (Carte de Crédit ET Mobile Money) -->
+        <div class="donation-container donation-block-wrapper">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <span class="section-badge"><i class="fa-solid fa-hand-holding-dollar"></i> Soutenez Nos Actions</span>
+            <h2 class="section-title" style="font-size: 1.8rem; margin-top: 8px;">Faire un Don par Carte ou Mobile Money</h2>
+            <p class="section-subtitle">Choisissez votre moyen de paiement préféré : Carte de crédit ou Mobile Money (MTN, Orange, Moov, Wave).</p>
+          </div>
+
+          <div class="donation-tabs-header">
+            <button class="donation-method-btn active" data-method="card">
+              <i class="fa-solid fa-credit-card"></i> Carte Bancaire
+            </button>
+            <button class="donation-method-btn" data-method="momo">
+              <i class="fa-solid fa-mobile-screen-button"></i> Mobile Money (Wave, MTN, Orange, Moov)
+            </button>
+          </div>
+
+          <div class="amount-presets">
+            <div class="amount-pill active" data-amount="100000">100 000 FCFA</div>
+            <div class="amount-pill" data-amount="25000">250 000 FCFA</div>
+            <div class="amount-pill" data-amount="50000">500 000 FCFA</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Montant du Don (FCFA)</label>
+            <input type="number" placeholder="Ex: 20000" class="form-control custom-amount-input">
+          </div>
+
+          <form id="about-donation-form">
+            <!-- Card Fields -->
+            <div class="card-fields-group">
+              <div class="form-group">
+                <label class="form-label">Nom sur la Carte</label>
+                <input type="text" placeholder="Ex: Sarah Traoré" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Numéro de Carte Visa / Mastercard</label>
+                <input type="text" placeholder="4532 •••• •••• 1234" class="form-control" required maxlength="19">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Expiration (MM/AA)</label>
+                  <input type="text" placeholder="11/28" class="form-control" required maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Code CVV</label>
+                  <input type="password" placeholder="456" class="form-control" required maxlength="4">
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Money Fields -->
+            <div class="momo-fields-group" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Opérateur Mobile Money</label>
+                <select class="form-control">
+                  <option value="wave">Wave Cote d'Ivoire 🌊</option>
+                  <option value="orange">Orange Money 🍊</option>
+                  <option value="mtn">MTN MoMo 💛</option>
+                  <option value="moov">Moov Money 💙</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Numéro de Téléphone Mobile Money</label>
+                <input type="tel" placeholder="+225 07 89 00 11 22" class="form-control">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-donate">
+              <i class="fa-solid fa-heart"></i> Confirmer mon Don
+            </button>
+          </form>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Modal Popup Box -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-title">École Sans Dépendance Digitale "ESDD"</div>
+          <div class="footer-slogan">L'intelligence avant l'écran</div>
+          <p>Organisation à but non lucratif engagée pour le développement sain de la jeunesse et l'éducation raisonnée au numérique.</p>
+        </div>
+
+        <div>
+          <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px;">Navigation</h4>
+          <ul style="list-style: none; padding: 0; line-height: 2;">
+            <li><a href="#accueil" style="color: inherit; text-decoration: none;" data-target="accueil">Accueil</a></li>
+            <li><a href="#activites" style="color: inherit; text-decoration: none;" data-target="activites">Activités</a></li>
+            <li><a href="#mediatheque" style="color: inherit; text-decoration: none;" data-target="mediatheque">Médiathèque</a></li>
+            <li><a href="#apropos" style="color: inherit; text-decoration: none;" data-target="apropos">À propos de nous</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px;">Contact</h4>
+          <p style="margin-bottom: 8px;">+225 07 00 11 22 33</p>
+          <p style="margin-bottom: 8px;">contact@esdd-afrique.org</p>
+          <p>Grand-Bassam, Côte d'Ivoire</p>
+        </div>
+
+        <div>
+          <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px;">Rejoignez-nous</h4>
+          <div style="display: flex; gap: 14px; font-size: 1.4rem;">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+    </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.56-1.36 1.51-1.41 2.51-.12 1.5.8 2.99 2.26 3.41 1.19.34 2.51.1 3.42-.76.77-.73 1.16-1.78 1.16-2.83.02-5.46.01-10.93.02-16.38z"/></svg>
+    </a>
+            <!--<a href="#" style="color: #FFFFFF;" onclick="alert('Lien Facebook ESDD'); return false;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" style="color: #FFFFFF;" onclick="alert('Lien LinkedIn ESDD'); return false;"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" style="color: #FFFFFF;" onclick="alert('Lien YouTube ESDD'); return false;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" style="color: #FFFFFF;" onclick="alert('Lien X / Twitter ESDD'); return false;"><i class="fa-brands fa-x-twitter"></i></a>-->
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 École Sans Dépendance Digitale (ESDD). Tous droits réservés.</div>
+        <div>Agrément N° 2024-512/MIS/DGAT</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
