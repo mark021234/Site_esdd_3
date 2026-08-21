@@ -879,7 +879,7 @@ window.viewOfficialDoc = function(docTitle, docRef, docFile) {
 
       <div style="display: flex; gap: 12px; justify-content: flex-end;">
         <button onclick="closeModal()" class="filter-btn" style="padding: 10px 20px;">Fermer</button>
-        <a href="docs/${docFile}" target="_blank" download="${docFile}" class="btn-tip-next" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+        <a href="${docFile}" target="_blank" download="${docFile}" class="btn-tip-next" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
           📄 Voir et Télécharger le Document
         </a>
       </div>
