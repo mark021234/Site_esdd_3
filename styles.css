@@ -1442,18 +1442,47 @@ body {
   border-bottom: 1px solid #1E293B;
 }
 
+/* Alignement du logo à gauche et du texte à droite */
+.footer-brand-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Style encadré du logo (comme sur l'image 2) */
+.footer-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  background-color: #ffffff;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
 .footer-brand-title {
   font-family: 'Outfit', sans-serif;
   color: #FFFFFF;
   font-size: 1.3rem;
   font-weight: 800;
-  margin-bottom: 10px;
-}
+  margin: 0 0 4px 0;
+  line-height: 1.1;
+} /* Titre principal ESDD */
 
 .footer-slogan {
   color: var(--primary-green-light);
   font-style: italic;
-  margin-bottom: 16px;
+  font-size: 0.9rem;
+  margin: 0 0 8px 0;
+}
+
+/* Texte descriptif */
+.footer-description {
+  color: #94A3B8;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
 }
 
 .footer-bottom {
@@ -1463,6 +1492,30 @@ body {
   justify-content: space-between;
   align-items: center;
   font-size: 0.82rem;
+}
+
+.social-links-v2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-links-v2 a {
+  text-decoration: none;
+  color: #CBD5E1; /* Teinte grise/bleutée claire de l'image 6 */
+  font-size: 1.3rem; /* Taille ajustée pour reproduire les icônes arrondies */
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Effet au survol */
+.social-links-v2 a:hover {
+   text-decoration: none;
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 /* Responsive Adjustments */
