@@ -36,7 +36,7 @@
 
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 24px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
 
   --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -70,11 +70,11 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: url('assets/logo.jpg');
+  background-image: url('logo.jpg');
   background-repeat: no-repeat;
   background-position: center 55%;
   background-size: 520px auto;
-  opacity: 0.045;
+  opacity: 0.03;
   filter: grayscale(20%);
 }
 
@@ -339,6 +339,12 @@ body {
   display: block;
   opacity: 1;
   transform: translateY(0);
+  animation: pageReveal 0.4s ease-out;
+}
+
+@keyframes pageReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Section Common Headers */
@@ -379,6 +385,91 @@ body {
 }
 
 /* Page 1: ACCUEIL STYLES */
+.hero-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 56px;
+}
+
+.hero-intro-section {
+  background: var(--gradient-primary);
+  border-radius: var(--radius-lg);
+  padding: 48px 56px;
+  margin-bottom: 0;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-intro-section::after {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -90px;
+  top: -110px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+}
+
+.hero-intro-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: block;
+  color: #A7F3D0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.hero-intro-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.75rem;
+  line-height: 1.08;
+  margin-bottom: 18px;
+  color: #FFFFFF;
+}
+
+.hero-intro-text {
+  max-width: 700px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.08rem;
+  line-height: 1.75;
+  margin-bottom: 26px;
+}
+
+.hero-intro-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-secondary {
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #FFFFFF;
+}
+
 .hero-president-card {
   background: var(--neutral-card);
   border-radius: var(--radius-lg);
@@ -599,7 +690,7 @@ body {
   border: 2px solid rgba(16, 185, 129, 0.25);
   border-radius: var(--radius-lg);
   padding: 40px;
-  margin-bottom: 56px;
+  margin-bottom: 0;
   box-shadow: var(--shadow-md);
   position: relative;
   overflow: hidden;
@@ -699,6 +790,91 @@ body {
   margin-bottom: 56px;
 }
 
+.donation-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.amount-selection-panel {
+  background: linear-gradient(145deg, #075985 0%, #047857 100%);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  color: #FFFFFF;
+  box-shadow: 0 16px 30px rgba(5, 150, 105, 0.2);
+}
+
+.amount-panel-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #A7F3D0;
+  font-size: 1.35rem;
+}
+
+.amount-selection-panel h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.amount-selection-panel > p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.amount-selection-panel .amount-presets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.amount-selection-panel .amount-pill {
+  padding: 12px;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.amount-selection-panel .amount-pill:hover,
+.amount-selection-panel .amount-pill.active {
+  border-color: #A7F3D0;
+  background: #FFFFFF;
+  color: #047857;
+  transform: translateX(4px);
+}
+
+.amount-selection-panel .form-label {
+  color: #FFFFFF;
+}
+
+.amount-selection-panel .form-control {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.amount-panel-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0 !important;
+  color: #D1FAE5 !important;
+  font-size: 0.8rem !important;
+}
+
+.payment-panel {
+  min-width: 0;
+  padding: 4px 0;
+}
+
 .donation-tabs-header {
   display: flex;
   gap: 12px;
@@ -785,6 +961,13 @@ body {
   outline: none;
   border-color: var(--primary-blue-light);
   box-shadow: 0 0 0 4px var(--primary-blue-glow);
+}
+
+button:focus-visible,
+a:focus-visible,
+.amount-pill:focus-visible {
+  outline: 3px solid rgba(6, 182, 212, 0.55);
+  outline-offset: 3px;
 }
 
 .form-row {
@@ -1442,47 +1625,46 @@ body {
   border-bottom: 1px solid #1E293B;
 }
 
-/* Alignement du logo à gauche et du texte à droite */
-.footer-brand-container {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-/* Style encadré du logo (comme sur l'image 2) */
-.footer-logo {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  background-color: #ffffff;
-  padding: 6px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  flex-shrink: 0;
-}
-
 .footer-brand-title {
   font-family: 'Outfit', sans-serif;
   color: #FFFFFF;
   font-size: 1.3rem;
   font-weight: 800;
-  margin: 0 0 4px 0;
-  line-height: 1.1;
-} /* Titre principal ESDD */
+  margin-bottom: 10px;
+}
 
 .footer-slogan {
   color: var(--primary-green-light);
   font-style: italic;
-  font-size: 0.9rem;
-  margin: 0 0 8px 0;
+  margin-bottom: 16px;
 }
 
-/* Texte descriptif */
-.footer-description {
-  color: #94A3B8;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  margin: 0;
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-links a {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 50%;
+  color: #CBD5E1;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: #FFFFFF;
+  background: var(--primary-green);
+  border-color: var(--primary-green-light);
+  transform: translateY(-2px);
 }
 
 .footer-bottom {
@@ -1494,37 +1676,22 @@ body {
   font-size: 0.82rem;
 }
 
-.social-links-v2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.social-links-v2 a {
-  text-decoration: none;
-  color: #CBD5E1; /* Teinte grise/bleutée claire de l'image 6 */
-  font-size: 1.3rem; /* Taille ajustée pour reproduire les icônes arrondies */
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-/* Effet au survol */
-.social-links-v2 a:hover {
-   text-decoration: none;
-  color: #FFFFFF;
-  transform: translateY(-2px);
-}
-
 /* Responsive Adjustments */
 @media (max-width: 992px) {
+  .hero-support-grid {
+    grid-template-columns: 1fr;
+  }
   .hero-president-card {
     grid-template-columns: 1fr;
   }
   .about-grid {
     grid-template-columns: 1fr;
+  }
+  .donation-layout {
+    grid-template-columns: 1fr;
+  }
+  .amount-selection-panel .amount-presets {
+    grid-template-columns: repeat(3, 1fr);
   }
   .amount-presets {
     grid-template-columns: repeat(2, 1fr);
@@ -1553,8 +1720,29 @@ body {
   .section-title {
     font-size: 1.75rem;
   }
+  .hero-intro-section {
+    padding: 34px 24px;
+  }
+  .hero-intro-title {
+    font-size: 2.25rem;
+  }
   .form-row {
     grid-template-columns: 1fr;
+  }
+  .donation-container {
+    padding: 24px 18px;
+  }
+  .amount-selection-panel {
+    padding: 24px;
+  }
+  .amount-selection-panel .amount-presets {
+    grid-template-columns: 1fr;
+  }
+  .donation-tabs-header {
+    flex-direction: column;
+  }
+  .donation-method-btn {
+    justify-content: center;
   }
   .footer-inner {
     grid-template-columns: 1fr;

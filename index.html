@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>École Sans Dépendance Digitale - ESDD | L'intelligence avant l'écran</title>
   <meta name="description" content="Site officiel de l'École Sans Dépendance Digitale (ESDD). Sensibilisation contre l'addiction aux écrans et promotion de l'intelligence cognitive chez l'enfant.">
-  <link rel="icon" href="logo.jpg">
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  
   <!-- FontAwesome Icons & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
@@ -98,6 +99,44 @@
       <!-- =================================================================== -->
       <section class="page-section active" id="accueil">
 
+        <div class="hero-support-grid">
+          <!-- Hero Introduction -->
+          <div class="hero-intro-section">
+          <div class="hero-intro-content">
+            <span class="hero-eyebrow">Association loi xxxxxx · Éducation au numérique</span>
+            <h2 class="hero-intro-title">Apprendre à penser avant d'apprendre à cliquer.</h2>
+            <p class="hero-intro-text">ESDD accompagne les enfants, les familles et les écoles vers un usage du numérique choisi plutôt que subi — par la lecture, le jeu, la création manuelle et l'éveil de la curiosité, avant l'écran.</p>
+            <div class="hero-intro-actions">
+              <a href="#don-section" class="btn-tip-next" onclick="goToDonation(); return false;">
+                <i class="fa-solid fa-heart"></i> Faire un don
+              </a>
+              <a href="#activites" class="btn-hero-secondary" data-target="activites">
+                <i class="fa-solid fa-calendar-check"></i> Voir nos activités
+              </a>
+            </div>
+          </div>
+          </div>
+
+          <!-- Section Conseil et Astuce du Jour -->
+          <div class="tip-of-day-section">
+            <div class="tip-content-box">
+              <div class="tip-icon-badge">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div class="tip-details">
+                <div class="tip-category" id="tip-category">Famille & Santé</div>
+                <h3 class="tip-title" id="tip-title">La Règle des "3-6-9-12"</h3>
+                <p class="tip-text" id="tip-text">"Pas d'écran avant 3 ans, pas de console personnelle avant 6 ans..."</p>
+                <div class="tip-actions">
+                  <button class="btn-tip-next" id="btn-next-tip">
+                    <i class="fa-solid fa-arrows-rotate"></i> Conseil suivant
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Mot du Président et Fondateur -->
         <div class="hero-president-card">
           <div class="president-image-wrapper">
@@ -119,25 +158,6 @@
                 <small style="color: #64748B;">Inspecteur Principal</small>
               </div>
               <img src="logo.jpg" alt="ESDD Seal" style="width: 42px; height: 42px; border-radius: 50%; opacity: 0.8;">
-            </div>
-          </div>
-        </div>
-
-        <!-- Section Conseil et Astuce du Jour -->
-        <div class="tip-of-day-section">
-          <div class="tip-content-box">
-            <div class="tip-icon-badge">
-              <i class="fa-solid fa-lightbulb"></i>
-            </div>
-            <div class="tip-details">
-              <div class="tip-category" id="tip-category">Famille & Santé</div>
-              <h3 class="tip-title" id="tip-title">La Règle des "3-6-9-12"</h3>
-              <p class="tip-text" id="tip-text">"Pas d'écran avant 3 ans, pas de console personnelle avant 6 ans..."</p>
-              <div class="tip-actions">
-                <button class="btn-tip-next" id="btn-next-tip">
-                  <i class="fa-solid fa-arrows-rotate"></i> Conseil suivant
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -214,27 +234,38 @@
             <p class="section-subtitle">Choisissez votre moyen de paiement préféré : Carte de crédit ou Mobile Money (MTN, Orange, Moov, Wave).</p>
           </div>
 
-          <div class="donation-tabs-header">
-            <button class="donation-method-btn active" data-method="card">
-              <i class="fa-solid fa-credit-card"></i> Carte Bancaire
-            </button>
-            <button class="donation-method-btn" data-method="momo">
-              <i class="fa-solid fa-mobile-screen-button"></i> Mobile Money (Wave, MTN, Orange, Moov)
-            </button>
-          </div>
+          <div class="donation-layout">
+            <aside class="amount-selection-panel">
+              <div class="amount-panel-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <h3>Choisissez votre contribution</h3>
+              <p>Votre don finance nos ateliers, notre matériel pédagogique et nos interventions gratuites en milieu scolaire.</p>
 
-          <div class="amount-presets">
-            <div class="amount-pill active" data-amount="100000">100 000 FCFA</div>
-            <div class="amount-pill" data-amount="25000">250 000 FCFA</div>
-            <div class="amount-pill" data-amount="50000">500 000 FCFA</div>
-          </div>
+              <div class="amount-presets">
+                <div class="amount-pill active" data-amount="100000">100 000 FCFA</div>
+                <div class="amount-pill" data-amount="25000">25 000 FCFA</div>
+                <div class="amount-pill" data-amount="50000">50 000 FCFA</div>
+              </div>
 
-          <div class="form-group">
-            <label class="form-label">Montant du Don (FCFA)</label>
-            <input type="number" placeholder="Ex: 20000" class="form-control custom-amount-input">
-          </div>
+              <ul class="amount-impact-list">
+                <li>Finance le matériel d'un atelier lecture</li>
+                <li>Offre 10 livres à notre médiathèque itinérante</li>
+                <li>Finance une intervention complète en école</li>
+              </ul>
 
-          <form id="about-donation-form">
+              <p class="amount-panel-note"><i class="fa-solid fa-shield-heart"></i> Votre soutien est précieux et sécurisé.</p>
+            </aside>
+
+            <div class="payment-panel">
+              <div class="donation-tabs-header">
+                <button class="donation-method-btn active" data-method="card">
+                  <i class="fa-solid fa-credit-card"></i> Carte Bancaire
+                </button>
+                <button class="donation-method-btn" data-method="momo">
+                  <i class="fa-solid fa-mobile-screen-button"></i> Mobile Money
+                </button>
+              </div>
+
+          <form id="home-donation-form">
             <!-- Card Fields -->
             <div class="card-fields-group">
               <div class="form-group">
@@ -262,10 +293,10 @@
               <div class="form-group">
                 <label class="form-label">Opérateur Mobile Money</label>
                 <select class="form-control">
-                  <option value="wave">Wave Cote d'Ivoire 🌊</option>
-                  <option value="orange">Orange Money 🍊</option>
-                  <option value="mtn">MTN MoMo 💛</option>
-                  <option value="moov">Moov Money 💙</option>
+                  <option value="wave">Wave Cote d'Ivoire</option>
+                  <option value="orange">Orange Money</option>
+                  <option value="mtn">MTN MoMo</option>
+                  <option value="moov">Moov Money</option>
                 </select>
               </div>
               <div class="form-group">
@@ -274,10 +305,17 @@
               </div>
             </div>
 
+            <div class="form-group donation-amount-group">
+              <label class="form-label">Montant du Don (FCFA)</label>
+                <input type="number" min="1000" step="500" placeholder="Ex: 20000" class="form-control custom-amount-input">
+            </div>
+
             <button type="submit" class="btn-submit-donate">
               <i class="fa-solid fa-heart"></i> Confirmer mon Don
             </button>
           </form>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -494,6 +532,28 @@
             <p class="section-subtitle">Choisissez votre moyen de paiement préféré : Carte de crédit ou Mobile Money (MTN, Orange, Moov, Wave).</p>
           </div>
 
+          <div class="donation-layout">
+            <aside class="amount-selection-panel">
+              <div class="amount-panel-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <h3>Choisissez votre contribution</h3>
+              <p>Votre don finance nos ateliers, notre matériel pédagogique et nos interventions gratuites en milieu scolaire.</p>
+
+              <div class="amount-presets">
+                <div class="amount-pill active" data-amount="100000">100 000 FCFA</div>
+                <div class="amount-pill" data-amount="25000">25 000 FCFA</div>
+                <div class="amount-pill" data-amount="50000">50 000 FCFA</div>
+              </div>
+
+              <ul class="amount-impact-list">
+                <li>25 000 F finance le matériel d'un atelier lecture</li>
+                <li>50 000 F offre 10 livres à notre médiathèque itinérante</li>
+                <li>100 000 F finance une intervention complète en école</li>
+              </ul>
+
+              <p class="amount-panel-note"><i class="fa-solid fa-shield-heart"></i> Votre soutien est précieux et sécurisé.</p>
+            </aside>
+
+            <div class="payment-panel">
           <div class="donation-tabs-header">
             <button class="donation-method-btn active" data-method="card">
               <i class="fa-solid fa-credit-card"></i> Carte Bancaire
@@ -501,17 +561,6 @@
             <button class="donation-method-btn" data-method="momo">
               <i class="fa-solid fa-mobile-screen-button"></i> Mobile Money (Wave, MTN, Orange, Moov)
             </button>
-          </div>
-
-          <div class="amount-presets">
-            <div class="amount-pill active" data-amount="100000">100 000 FCFA</div>
-            <div class="amount-pill" data-amount="25000">250 000 FCFA</div>
-            <div class="amount-pill" data-amount="50000">500 000 FCFA</div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Montant du Don (FCFA)</label>
-            <input type="number" placeholder="Ex: 20000" class="form-control custom-amount-input">
           </div>
 
           <form id="about-donation-form">
@@ -554,10 +603,17 @@
               </div>
             </div>
 
+            <div class="form-group donation-amount-group">
+              <label class="form-label">Montant du Don (FCFA)</label>
+                <input type="number" min="1000" step="500" placeholder="Ex: 20000" class="form-control custom-amount-input">
+            </div>
+
             <button type="submit" class="btn-submit-donate">
               <i class="fa-solid fa-heart"></i> Confirmer mon Don
             </button>
           </form>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -575,15 +631,10 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-brand-container">
-          <img src="logo.jpg" alt="Logo ESDD" class="footer-logo">
-          <div class="footer-brand-text">
-           <h3 class="footer-brand-title">ESDD</h3>
-            <p class="footer-slogan">L'intelligence avant l'écran</p>
-            <p class="footer-description">
-            Organisation à but non lucratif engagée pour le développement sain de la jeunesse et l'éducation raisonnée au numérique.
-            </p> 
-          </div>
+        <div>
+          <div class="footer-brand-title">École Sans Dépendance Digitale "ESDD"</div>
+          <div class="footer-slogan">L'intelligence avant l'écran</div>
+          <p>Organisation à but non lucratif engagée pour le développement sain de la jeunesse et l'éducation raisonnée au numérique.</p>
         </div>
 
         <div>
@@ -604,25 +655,24 @@
         </div>
 
         <div>
-         <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px;">Rejoignez-nous</h4>
-          <div class="social-links-v2">
-            <a href="#" onclick="alert('Lien Facebook ESDD'); return false;" aria-label="Facebook">
-              <i class="fa-brands fa-facebook"></i>
+          <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px;">Rejoignez-nous</h4>
+          <div class="social-links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook ESDD" title="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
             </a>
-            <a href="#" onclick="alert('Lien Instagram ESDD'); return false;" aria-label="Instagram">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram ESDD" title="Instagram">
               <i class="fa-brands fa-instagram"></i>
             </a>
-            <a href="#" style="color: #CBD5E1; text-decoration: none; display: inline-flex; align-items: center;" 
-               onclick="alert('Lien X ESDD'); return false;">
-              <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-            <a href="#" onclick="alert('Lien LinkedIn ESDD'); return false;" aria-label="LinkedIn">
-              <i class="fa-brands fa-linkedin"></i>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter ESDD" title="Twitter">
+              <i class="fa-brands fa-twitter"></i>
             </a>
-            <a href="#" onclick="alert('Lien YouTube ESDD'); return false;" aria-label="YouTube">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ESDD" title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube ESDD" title="YouTube">
               <i class="fa-brands fa-youtube"></i>
             </a>
-            <a href="#" onclick="alert('Lien TikTok ESDD'); return false;" aria-label="TikTok">
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok ESDD" title="TikTok">
               <i class="fa-brands fa-tiktok"></i>
             </a>
           </div>
@@ -634,7 +684,9 @@
         <div>Agrément N° 2024-512/MIS/DGAT</div>
       </div>
     </footer>
-    </div>
+
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

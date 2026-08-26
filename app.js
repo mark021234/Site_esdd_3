@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
    1. NAVIGATION & PAGE SWITCHING
    ========================================== */
 function initNavigation() {
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link, [data-navigate]');
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link, .btn-hero-secondary, [data-navigate]');
   const pageSections = document.querySelectorAll('.page-section');
 
   function navigateTo(targetId) {
@@ -140,7 +140,17 @@ function initDonationForms() {
     const momoFields = wrapper.querySelector('.momo-fields-group');
     const donateForm = wrapper.querySelector('form');
 
-    let selectedAmount = '10000';
+    let selectedAmount = '100000';
+
+    function updatePaymentRequirements(method) {
+      if (!cardFields || !momoFields) return;
+      cardFields.querySelectorAll('input, select').forEach(field => {
+        field.required = method === 'card';
+      });
+      momoFields.querySelectorAll('input, select').forEach(field => {
+        field.required = method === 'momo';
+      });
+    }
 
     amountPills.forEach(pill => {
       pill.addEventListener('click', () => {
@@ -168,19 +178,37 @@ function initDonationForms() {
         if (method === 'card') {
           if (cardFields) cardFields.style.display = 'block';
           if (momoFields) momoFields.style.display = 'none';
+          updatePaymentRequirements('card');
         } else if (method === 'momo') {
           if (cardFields) cardFields.style.display = 'none';
           if (momoFields) momoFields.style.display = 'block';
+          updatePaymentRequirements('momo');
         }
       });
     });
 
+    updatePaymentRequirements('card');
+
     if (donateForm) {
       donateForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        const amount = Number(selectedAmount);
+        if (!Number.isFinite(amount) || amount < 1000) {
+          const customAmountInput = wrapper.querySelector('.custom-amount-input');
+          if (customAmountInput) {
+            customAmountInput.setCustomValidity('Le montant minimum est de 1 000 FCFA.');
+            customAmountInput.reportValidity();
+            customAmountInput.addEventListener('input', () => customAmountInput.setCustomValidity(''), { once: true });
+          }
+          return;
+        }
+        if (!donateForm.checkValidity()) {
+          donateForm.reportValidity();
+          return;
+        }
         const activeMethodBtn = wrapper.querySelector('.donation-method-btn.active');
         const method = activeMethodBtn ? activeMethodBtn.dataset.method : 'card';
-        const formattedAmount = parseInt(selectedAmount || '10000').toLocaleString('fr-FR');
+        const formattedAmount = amount.toLocaleString('fr-FR');
         
         showModal('Remerciement', `
           <div style="text-align: center; padding: 10px;">
@@ -879,7 +907,7 @@ window.viewOfficialDoc = function(docTitle, docRef, docFile) {
 
       <div style="display: flex; gap: 12px; justify-content: flex-end;">
         <button onclick="closeModal()" class="filter-btn" style="padding: 10px 20px;">Fermer</button>
-        <a href="${docFile}" target="_blank" download="${docFile}" class="btn-tip-next" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+        <a href="docs/${docFile}" target="_blank" download="${docFile}" class="btn-tip-next" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
           📄 Voir et Télécharger le Document
         </a>
       </div>
