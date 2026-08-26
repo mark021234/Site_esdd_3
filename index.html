@@ -382,7 +382,7 @@
 
         <!-- Contact & Location Box -->
         <div class="about-grid">
-          <div class="contact-info-card">
+          <div class="contact-info-card" id="contact">
             <div>
               <h3 class="contact-title"><i class="fa-solid fa-address-book"></i> Nos Coordonnées Officielles</h3>
               <div class="contact-item">
@@ -440,8 +440,60 @@
           </div>
         </div>
 
+        <!-- Suggestions des visiteurs -->
+        <section class="suggestions-section" aria-labelledby="suggestions-title">
+          <div class="suggestions-intro">
+            <span class="section-badge"><i class="fa-solid fa-comments"></i> Votre voix compte</span>
+            <h3 id="suggestions-title">Construisons l'ESDD avec vous</h3>
+            <p>Une idée d'atelier, une question ou un sujet à approfondir ? Partagez-la directement avec notre équipe.</p>
+            <div class="suggestion-prompt-list" aria-label="Exemples de suggestions">
+              <span><i class="fa-solid fa-book-open"></i> Idée d'atelier</span>
+              <span><i class="fa-solid fa-lightbulb"></i> Conseil</span>
+              <span><i class="fa-solid fa-handshake"></i> Partenariat</span>
+            </div>
+          </div>
+
+          <form class="suggestion-form" id="suggestion-form">
+            <div class="suggestion-form-heading">
+              <span class="suggestion-form-icon"><i class="fa-solid fa-paper-plane"></i></span>
+              <div>
+                <h4>Envoyer une suggestion</h4>
+                <p>Votre message nous aide à mieux répondre aux besoins des familles et des écoles.</p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="suggestion-type">Votre suggestion concerne</label>
+                <select class="form-control" id="suggestion-type" required>
+                  <option value="">Choisir une catégorie</option>
+                  <option value="atelier">Un atelier ou une activité</option>
+                  <option value="ressource">Une ressource pour les familles</option>
+                  <option value="partenariat">Un partenariat avec l'ESDD</option>
+                  <option value="autre">Autre sujet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="suggestion-name">Votre prénom <span>(facultatif)</span></label>
+                <input class="form-control" id="suggestion-name" type="text" placeholder="Ex : Shilo">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="suggestion-message">Votre message</label>
+              <textarea class="form-control" id="suggestion-message" rows="4" maxlength="600" placeholder="Écrivez votre idée ou votre question ici..." required></textarea>
+              <small class="suggestion-counter"><span id="suggestion-count">0</span>/600 caractères</small>
+            </div>
+
+            <button type="submit" class="btn-suggestion-submit">
+              <i class="fa-solid fa-paper-plane"></i> Partager ma suggestion
+            </button>
+            <p class="suggestion-feedback" id="suggestion-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
         <!-- Membres de l'Association -->
-        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #1E3A8A; text-align: center; margin-bottom: 32px;">
+        <h3 id="documents" style="font-family: 'Outfit', sans-serif; font-size: 1.8rem; color: #1E3A8A; text-align: center; margin-bottom: 32px;">
           <i class="fa-solid fa-users-gear"></i> Membres du Bureau & Équipe Dirigeante
         </h3>
 
@@ -525,7 +577,7 @@
         </div>
 
         <!-- Section Don Complexe (Carte de Crédit ET Mobile Money) -->
-        <div class="donation-container donation-block-wrapper">
+        <div class="donation-container donation-block-wrapper" id="don">
           <div style="text-align: center; margin-bottom: 24px;">
             <span class="section-badge"><i class="fa-solid fa-hand-holding-dollar"></i> Soutenez Nos Actions</span>
             <h2 class="section-title" style="font-size: 1.8rem; margin-top: 8px;">Faire un Don par Carte ou Mobile Money</h2>
@@ -545,9 +597,9 @@
               </div>
 
               <ul class="amount-impact-list">
-                <li>25 000 F finance le matériel d'un atelier lecture</li>
-                <li>50 000 F offre 10 livres à notre médiathèque itinérante</li>
-                <li>100 000 F finance une intervention complète en école</li>
+                <li>Finance le matériel d'un atelier lecture</li>
+                <li>Offre 10 livres à notre médiathèque itinérante</li>
+                <li>Finance une intervention complète en école</li>
               </ul>
 
               <p class="amount-panel-note"><i class="fa-solid fa-shield-heart"></i> Votre soutien est précieux et sécurisé.</p>
@@ -591,10 +643,10 @@
               <div class="form-group">
                 <label class="form-label">Opérateur Mobile Money</label>
                 <select class="form-control">
-                  <option value="wave">Wave Cote d'Ivoire 🌊</option>
-                  <option value="orange">Orange Money 🍊</option>
-                  <option value="mtn">MTN MoMo 💛</option>
-                  <option value="moov">Moov Money 💙</option>
+                  <option value="wave">Wave Cote d'Ivoire</option>
+                  <option value="orange">Orange Money</option>
+                  <option value="mtn">MTN MoMo</option>
+                  <option value="moov">Moov Money</option>
                 </select>
               </div>
               <div class="form-group">
@@ -631,10 +683,13 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-inner">
-        <div>
-          <div class="footer-brand-title">École Sans Dépendance Digitale "ESDD"</div>
-          <div class="footer-slogan">L'intelligence avant l'écran</div>
-          <p>Organisation à but non lucratif engagée pour le développement sain de la jeunesse et l'éducation raisonnée au numérique.</p>
+        <div class="footer-brand-block">
+          <img src="logo.jpg" alt="Logo ESDD" class="footer-logo">
+          <div class="footer-brand-copy">
+            <div class="footer-brand-title">École Sans Dépendance Digitale "ESDD"</div>
+            <div class="footer-slogan">L'intelligence avant l'écran</div>
+            <p>Organisation à but non lucratif engagée pour le développement sain de la jeunesse et l'éducation raisonnée au numérique.</p>
+          </div>
         </div>
 
         <div>
@@ -644,6 +699,16 @@
             <li><a href="#activites" style="color: inherit; text-decoration: none;" data-target="activites">Activités</a></li>
             <li><a href="#mediatheque" style="color: inherit; text-decoration: none;" data-target="mediatheque">Médiathèque</a></li>
             <li><a href="#apropos" style="color: inherit; text-decoration: none;" data-target="apropos">À propos de nous</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 14px;">Liens utiles</h4>
+          <ul style="list-style: none; padding: 0; line-height: 2;">
+            <li><a href="#documents" style="color: inherit; text-decoration: none;" data-target="apropos">Documents officiels</a></li>
+            <li><a href="#don" style="color: inherit; text-decoration: none;" data-target="apropos">Faire un don</a></li>
+            <li><a href="#contact" style="color: inherit; text-decoration: none;" data-target="apropos">Nous contacter</a></li>
+            <li><a href="#mediatheque" style="color: inherit; text-decoration: none;" data-target="mediatheque">Photos & vidéos</a></li>
           </ul>
         </div>
 

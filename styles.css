@@ -1422,6 +1422,162 @@ a:focus-visible,
   flex-shrink: 0;
 }
 
+.suggestions-section {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px;
+  align-items: stretch;
+  margin: 0 0 64px;
+  padding: 36px;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 54%, #EFF6FF 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.suggestions-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.suggestions-intro .section-badge {
+  align-self: flex-start;
+}
+
+.suggestions-intro h3 {
+  margin-bottom: 12px;
+  color: var(--primary-blue);
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.suggestions-intro p {
+  color: var(--neutral-slate);
+  line-height: 1.7;
+}
+
+.suggestion-prompt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.suggestion-prompt-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--primary-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.suggestion-prompt-list i {
+  color: var(--primary-green);
+}
+
+.suggestion-form {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--neutral-border);
+}
+
+.suggestion-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.suggestion-form-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: #FFFFFF;
+}
+
+.suggestion-form-heading h4 {
+  margin-bottom: 3px;
+  color: var(--neutral-dark);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+}
+
+.suggestion-form-heading p {
+  color: var(--neutral-muted);
+  font-size: 0.84rem;
+}
+
+.suggestion-form .form-group {
+  position: relative;
+}
+
+.suggestion-form .form-label span {
+  color: var(--neutral-muted);
+  font-weight: 400;
+}
+
+.suggestion-counter {
+  display: block;
+  margin-top: 5px;
+  color: var(--neutral-muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.btn-suggestion-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-accent);
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition: var(--transition-fast);
+}
+
+.btn-suggestion-submit:hover,
+.btn-suggestion-submit:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.suggestion-feedback {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--primary-green);
+  border-radius: var(--radius-sm);
+  background: #ECFDF5;
+  color: #047857;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.suggestion-feedback.visible {
+  display: block;
+  animation: pageReveal 0.3s ease-out;
+}
+
 .team-members-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1619,10 +1775,30 @@ a:focus-visible,
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 28px;
   padding-bottom: 40px;
   border-bottom: 1px solid #1E293B;
+}
+
+.footer-brand-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.footer-logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border: 2px solid var(--primary-green-light);
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.footer-brand-copy {
+  min-width: 0;
 }
 
 .footer-brand-title {
@@ -1630,13 +1806,17 @@ a:focus-visible,
   color: #FFFFFF;
   font-size: 1.3rem;
   font-weight: 800;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .footer-slogan {
   color: var(--primary-green-light);
   font-style: italic;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+}
+
+.footer-brand-copy p {
+  line-height: 1.5;
 }
 
 .social-links {
@@ -1687,6 +1867,9 @@ a:focus-visible,
   .about-grid {
     grid-template-columns: 1fr;
   }
+  .suggestions-section {
+    grid-template-columns: 1fr;
+  }
   .donation-layout {
     grid-template-columns: 1fr;
   }
@@ -1731,6 +1914,12 @@ a:focus-visible,
   }
   .donation-container {
     padding: 24px 18px;
+  }
+  .suggestions-section {
+    padding: 24px 18px;
+  }
+  .suggestion-form {
+    padding: 22px 18px;
   }
   .amount-selection-panel {
     padding: 24px;

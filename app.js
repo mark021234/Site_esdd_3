@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDonationForms();
   initActivitiesSystem();
   initMediaGallery();
+  initSuggestions();
   initModals();
 });
 
@@ -17,10 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
    1. NAVIGATION & PAGE SWITCHING
    ========================================== */
 function initNavigation() {
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link, .btn-hero-secondary, [data-navigate]');
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link, .btn-hero-secondary, footer a[data-target], [data-navigate]');
   const pageSections = document.querySelectorAll('.page-section');
 
-  function navigateTo(targetId) {
+  function navigateTo(targetId, sourceLink) {
     pageSections.forEach(section => {
       section.classList.remove('active');
     });
@@ -28,7 +29,13 @@ function initNavigation() {
     const targetSection = document.getElementById(targetId);
     if (targetSection) {
       targetSection.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const anchorId = sourceLink?.getAttribute('href')?.replace('#', '');
+      const anchor = anchorId && anchorId !== targetId ? document.getElementById(anchorId) : null;
+      if (anchor) {
+        setTimeout(() => anchor.scrollIntoView({ behavior: 'auto', block: 'start' }), 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
@@ -49,7 +56,7 @@ function initNavigation() {
       const href = link.getAttribute('href');
       const targetId = link.dataset.target || (href ? href.replace('#', '') : null);
       if (targetId) {
-        navigateTo(targetId);
+        navigateTo(targetId, link);
       }
     });
   });
@@ -129,7 +136,37 @@ function initDailyTips() {
 }
 
 /* ==========================================
-   4. DONATION FORMS (Carte & Mobile Money)
+   4. SUGGESTIONS DES VISITEURS
+   ========================================== */
+function initSuggestions() {
+  const form = document.getElementById('suggestion-form');
+  const messageInput = document.getElementById('suggestion-message');
+  const counter = document.getElementById('suggestion-count');
+  const feedback = document.getElementById('suggestion-feedback');
+
+  if (!form || !messageInput || !counter || !feedback) return;
+
+  messageInput.addEventListener('input', () => {
+    counter.textContent = messageInput.value.length;
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const name = document.getElementById('suggestion-name').value.trim();
+    feedback.textContent = `Merci${name ? ` ${name}` : ''} ! Votre suggestion a bien été enregistrée. Notre équipe en tiendra compte dans ses prochaines actions.`;
+    feedback.classList.add('visible');
+    form.reset();
+    counter.textContent = '0';
+  });
+}
+
+/* ==========================================
+   5. DONATION FORMS (Carte & Mobile Money)
    ========================================== */
 function initDonationForms() {
   document.querySelectorAll('.donation-block-wrapper').forEach(wrapper => {
